@@ -27,11 +27,9 @@
       min-height: 100vh;
       overflow-x: hidden;
       overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
     }
     body { display: flex; flex-direction: column; }
 
-    /* Top Header & Horizontal Menu Bar */
     .top-header {
       background: var(--navy);
       color: #fff;
@@ -41,22 +39,9 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
-    .brand {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .top-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      flex: 1;
-    }
+    .brand { font-size: 18px; font-weight: 700; white-space: nowrap; }
+    .top-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; }
     .nav-btn {
       background: transparent;
       color: #cbd5e1;
@@ -67,14 +52,9 @@
       font-size: 13.5px;
       font-weight: 500;
       white-space: nowrap;
-      transition: background .15s ease, color .15s ease;
     }
     .nav-btn:hover { background: var(--navy-2); color: #fff; }
-    .nav-btn.active {
-      background: #ffffff;
-      color: var(--navy);
-      font-weight: 700;
-    }
+    .nav-btn.active { background: #ffffff; color: var(--navy); font-weight: 700; }
     .btn-refresh {
       background: var(--emerald);
       color: #fff;
@@ -85,27 +65,12 @@
       font-weight: 600;
       font-size: 13px;
       white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 1px 2px rgba(5, 150, 105, 0.25);
     }
     .btn-refresh:hover { background: var(--emerald-hover); }
 
-    /* Main Area */
-    .main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 20px 24px 28px;
-      width: 100%;
-      max-width: 100%;
-    }
-    #portal-view {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-    }
+    .main { flex: 1; display: flex; flex-direction: column; padding: 20px 24px 28px; width: 100%; }
+    #portal-view { width: 100%; display: flex; flex-direction: column; }
 
-    /* App Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 400px));
@@ -118,17 +83,12 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      min-height: 225px;
+      min-height: 210px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09);
     }
     .card-badge {
       display: inline-block;
@@ -140,19 +100,8 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    .card-title {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin: 0 0 6px;
-      line-height: 1.45;
-      color: var(--text);
-    }
-    .card-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin: 0;
-    }
+    .card-title { font-size: 16.5px; font-weight: 700; margin: 0 0 6px; line-height: 1.45; color: var(--text); }
+    .card-desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0; }
     .card-actions { display: flex; gap: 8px; margin-top: auto; }
     .btn-open {
       flex: 1;
@@ -164,47 +113,27 @@
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background .15s ease;
-      white-space: nowrap;
     }
     .btn-open:hover { background: var(--navy-2); }
     .btn-open:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Sheet Link Button */
-    .sheet-footer {
-      padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
-      display: flex;
-    }
+    .sheet-footer { padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; }
     .btn-sheet {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      width: 100%;
       text-decoration: none;
       background: var(--emerald);
       color: #ffffff;
-      border: 1px solid var(--emerald);
       padding: 10px 14px;
       border-radius: 9px;
       font-size: 13.5px;
       font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 1px 3px rgba(5, 150, 105, 0.25);
-      transition: background .15s ease, border-color .15s ease;
     }
-    .sheet-footer .btn-sheet { width: 100%; }
-    .btn-sheet:hover {
-      background: var(--emerald-hover);
-      border-color: var(--emerald-hover);
-    }
-    .btn-sheet.disabled {
-      opacity: 0.45;
-      pointer-events: none;
-    }
+    .btn-sheet:hover { background: var(--emerald-hover); }
+    .btn-sheet.disabled { opacity: 0.45; pointer-events: none; }
 
-    /* Full-Width Embedded Menu Workspace View */
     .menu-workspace {
       display: none;
       flex: 1;
@@ -212,7 +141,6 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
     .workspace-top {
       display: flex;
@@ -222,14 +150,9 @@
       padding: 10px 14px;
       background: #eef2f6;
       border-bottom: 1px solid #cbd5e1;
+      flex-wrap: wrap;
     }
-    .workspace-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
+    .workspace-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .btn-back {
       background: var(--navy);
       color: #fff;
@@ -239,102 +162,40 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
-    .btn-back:hover { background: var(--navy-2); }
-    .workspace-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .sub-app-switch {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .workspace-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .workspace-title { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .workspace-right { display: flex; align-items: center; gap: 8px; }
     .btn-ext {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       text-decoration: none;
       background: var(--blue);
       color: #ffffff;
-      border: 1px solid var(--blue);
       padding: 8px 14px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 1px 3px rgba(29, 78, 216, 0.25);
-      transition: background .15s ease, border-color .15s ease;
     }
-    .btn-ext:hover {
-      background: var(--blue-hover);
-      border-color: var(--blue-hover);
-    }
-    .app-frame {
-      width: 100%;
-      height: calc(100vh - 125px);
-      min-height: 680px;
-      border: none;
-      display: block;
-      background: #fff;
-    }
-
-    @media (max-width: 960px) {
-      .workspace-top { flex-wrap: wrap; }
-      .workspace-left { flex: 1 1 100%; }
-      .workspace-title { white-space: normal; }
-      .workspace-right { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
-    }
+    .btn-ext:hover { background: var(--blue-hover); }
+    .app-frame { width: 100%; height: calc(100vh - 130px); min-height: 620px; border: none; display: block; background: #fff; }
 
     @media (max-width: 720px) {
-      .top-header {
-        padding: 10px 12px;
-        gap: 8px;
-      }
-      .brand {
-        font-size: 16px;
-      }
-      .btn-refresh {
-        padding: 6px 11px;
-        font-size: 12px;
-      }
+      .top-header { padding: 10px 12px; gap: 8px; }
+      .brand { font-size: 16px; }
+      .btn-refresh { padding: 6px 11px; font-size: 12px; }
       .top-nav {
         order: 3;
         flex: 1 1 100%;
         flex-wrap: nowrap;
         overflow-x: auto;
-        overflow-y: hidden;
         padding-bottom: 2px;
-        gap: 6px;
         scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
       }
-      .top-nav::-webkit-scrollbar {
-        display: none;
-      }
-      .nav-btn {
-        padding: 6px 11px;
-        font-size: 12.5px;
-        flex-shrink: 0;
-      }
-      .main { padding: 12px 12px 24px; }
+      .top-nav::-webkit-scrollbar { display: none; }
+      .nav-btn { padding: 6px 11px; font-size: 12.5px; flex-shrink: 0; }
+      .main { padding: 12px; }
       .grid { grid-template-columns: 1fr; }
       .card { min-height: auto; }
-      .app-frame { height: calc(100vh - 150px); min-height: 540px; }
     }
   </style>
 </head>
@@ -348,7 +209,7 @@
       <button type="button" class="nav-btn" data-cat="ซ่อมบำรุง PM" onclick="filterCategory('ซ่อมบำรุง PM', this)">ซ่อมบำรุง PM</button>
       <button type="button" class="nav-btn" data-cat="ระบบไฮดรอลิค" onclick="filterCategory('ระบบไฮดรอลิค', this)">ระบบไฮดรอลิค</button>
     </nav>
-    <button type="button" class="btn-refresh" onclick="loadApps(true)">รีเฟรชข้อมูล</button>
+    <button type="button" class="btn-refresh" onclick="renderGridOnly()">รีเฟรชข้อมูล</button>
   </header>
 
   <main class="main">
@@ -363,7 +224,6 @@
           <span class="workspace-title" id="workspace-title"></span>
         </div>
         <div class="workspace-right">
-          <div class="sub-app-switch" id="sub-app-switch" style="display:none;"></div>
           <a class="btn-sheet" id="workspace-sheet-link" href="#" target="_blank" rel="noopener noreferrer">ดูผลบันทึก</a>
           <a class="btn-ext" id="workspace-ext-link" href="#" target="_blank" rel="noopener noreferrer">เปิดในแท็บใหม่</a>
         </div>
@@ -373,8 +233,6 @@
   </main>
 
   <script>
-    const PORTAL_FEED_URL = '';
-
     const INITIAL_APPS = [
       {
         code: 'APP-01',
@@ -382,8 +240,7 @@
         name: 'WAC บันทึกการทดสอบการตรวจสอบ Box รั่ว (Box Leak Test)',
         desc: 'บันทึกผลการทดสอบการรั่วซึมของตู้ Box และติดตามผลการซ่อมแก้ไข',
         url: 'https://script.google.com/macros/s/AKfycbzAvKNj97OO_uCdf5ctgw1pD3tABqIoUumV6h9QEkZEtV4Kz9WJq3ZTYTqwsheuJXfg/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/1acO1nelFqulj6d6XVPWyxKbOA2tYHcG_W-xv_6SqoHU/edit?gid=681641262#gid=681641262',
-        status: 'เปิดใช้งาน'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/1acO1nelFqulj6d6XVPWyxKbOA2tYHcG_W-xv_6SqoHU/edit?gid=681641262#gid=681641262'
       },
       {
         code: 'APP-02',
@@ -391,8 +248,7 @@
         name: 'WAC บันทึกการตรวจสอบ Box ก่อนจ่ายใช้งาน (Pre-use Box Inspection)',
         desc: 'ตรวจสอบสภาพความพร้อมของตู้ Box ก่อนปล่อยออกปฏิบัติงาน',
         url: 'https://script.google.com/macros/s/AKfycbwTbZc-WSlGhgIwUP1T5SqrXiyJGn6i40PePcdT2O11HxRbAaD_xgr1bwpVRpALBvMXfg/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/17TU2nNPzvTcGOsCRS6MAxU_D2hdwiXd4KyNIgjNKQZ8/edit?gid=1252187421#gid=1252187421',
-        status: 'เปิดใช้งาน'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/17TU2nNPzvTcGOsCRS6MAxU_D2hdwiXd4KyNIgjNKQZ8/edit?gid=1252187421#gid=1252187421'
       },
       {
         code: 'APP-03',
@@ -400,8 +256,7 @@
         name: 'WAC บันทึกตรวจสอบรถโรลออฟ (Roll-off Truck Inspection)',
         desc: 'ตรวจเช็กสภาพรถโรลออฟ ยางอะไหล่ และอุปกรณ์ฉุกเฉินประจำรถ',
         url: 'https://script.google.com/macros/s/AKfycbzc8a9oFzNEWUOyp5DqLtPnh3YyNUCBRFqE1HibUXcw-buDV5Xbb4HlmWK52J5Jsxk/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/16Yz8tkUZ5jvd9H3IeCwyBYGgnEuzvQ-sSKcssgia0Qs/edit?gid=1219150100#gid=1219150100',
-        status: 'เปิดใช้งาน'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/16Yz8tkUZ5jvd9H3IeCwyBYGgnEuzvQ-sSKcssgia0Qs/edit?gid=1219150100#gid=1219150100'
       },
       {
         code: 'APP-04',
@@ -409,8 +264,7 @@
         name: 'ระบบติดตามรอบบำรุงรักษา (WAC PM Plan)',
         desc: 'บันทึกเลขไมล์รายวันและแจ้งเตือนรอบบำรุงรักษา PM ของรถแต่ละประเภท',
         url: 'https://script.google.com/macros/s/AKfycbzsBsEWgFgBi70uNjQ1_fA1gN0ORFqabvGkCKwG-Bjl2eJZT6dtFgu3-r-PSd4V5L-BhA/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/1MaKh__CGzjC2vELIH8-ua90SJ3sjDbXI5AfETz_rtRY/edit?gid=921331720#gid=921331720',
-        status: 'เปิดใช้งาน'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/1MaKh__CGzjC2vELIH8-ua90SJ3sjDbXI5AfETz_rtRY/edit?gid=921331720#gid=921331720'
       },
       {
         code: 'APP-05',
@@ -418,16 +272,14 @@
         name: 'WAC บันทึกตรวจสอบระบบไฮดรอลิกรถโรลออฟ (Roll-off Hydraulic Inspection)',
         desc: 'ตรวจเช็กระบบไฮดรอลิก สายไฮดรอลิก กระบอกยก และบันทึกการดำเนินการแก้ไข',
         url: 'https://script.google.com/macros/s/AKfycbz-1fwFK8F9vE8ABKkbkfxsoMDI2vB72gn_JWwvE2uzT2OxbGYWlSzjjwru0cF3Asqr/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/1Cwdh8bsia5hICatB_kVvOA1lCSGaQLbK8YCHPySoqdM/edit?gid=1846636381#gid=1846636381',
-        status: 'เปิดใช้งาน'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/1Cwdh8bsia5hICatB_kVvOA1lCSGaQLbK8YCHPySoqdM/edit?gid=1846636381#gid=1846636381'
       }
     ];
 
-    let allApps = INITIAL_APPS.slice();
     let currentCat = 'ALL';
 
     function safeText(str) {
-      return String(str == null ? '' : str)
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -442,89 +294,36 @@
     }
 
     function renderGridOnly() {
-      try {
-        const grid = document.getElementById('app-grid');
-        if (!grid) return;
+      const grid = document.getElementById('app-grid');
+      if (!grid) return;
 
-        const list = currentCat === 'ALL'
-          ? allApps
-          : allApps.filter(function(a) { return a.category === currentCat; });
+      const list = currentCat === 'ALL'
+        ? INITIAL_APPS
+        : INITIAL_APPS.filter(function(a) { return a.category === currentCat; });
 
-        if (!list.length) {
-          grid.innerHTML = 'ไม่พบระบบในหมวดนี้';
-          return;
-        }
-
-        grid.innerHTML = list.map(function(app) {
-          const catHtml = safeText(app.category || '');
-          const nameHtml = safeText(app.name);
-          const descHtml = safeText(app.desc || '');
-          const codeAttr = safeText(app.code || '');
-          const urlVal = String(app.url || '').trim();
-          const sheetVal = String(app.sheetUrl || '').trim();
-
-          const openBtn = urlVal.length > 0
-            ? '<button type="button" class="btn-open" onclick="openMenuApp(\'' + codeAttr + '\')">เปิดใช้งาน</button>'
-            : '<button type="button" class="btn-open" disabled>เปิดใช้งาน</button>';
-
-          const sheetBtn = sheetVal.length > 0
-            ? '<a class="btn-sheet" href="' + safeText(sheetVal) + '" target="_blank" rel="noopener noreferrer">ดูผลบันทึก</a>'
-            : '<span class="btn-sheet disabled">ดูผลบันทึก</span>';
-
-          return (
-            '<div class="card">' +
-              '<div>' +
-                (catHtml ? '<span class="card-badge">' + catHtml + '</span>' : '') +
-                '<div class="card-title">' + nameHtml + '</div>' +
-                (descHtml ? '<p class="card-desc">' + descHtml + '</p>' : '') +
-              '</div>' +
-              '<div class="card-actions">' + openBtn + '</div>' +
-              '<div class="sheet-footer">' + sheetBtn + '</div>' +
-            '</div>'
-          );
-        }).join('');
-      } catch (e) {
-        const grid = document.getElementById('app-grid');
-        if (grid) grid.innerHTML = 'แสดงรายการไม่สำเร็จ: ' + safeText(e.message);
-      }
-    }
-
-    function applyAppsData(apps) {
-      if (!Array.isArray(apps) || apps.length === 0) return;
-      allApps = apps.map(function(item, i) {
-        const fallback = INITIAL_APPS[i] || {};
-        return {
-          code: item.code || fallback.code || ('APP-0' + (i + 1)),
-          category: item.category || fallback.category || '',
-          name: item.name || fallback.name || '',
-          desc: item.desc || fallback.desc || '',
-          url: item.url || fallback.url || '',
-          sheetUrl: item.sheetUrl || fallback.sheetUrl || '',
-          status: item.status || fallback.status || 'เปิดใช้งาน'
-        };
-      });
-      renderGridOnly();
-    }
-
-    function loadApps(forceRefresh) {
-      renderGridOnly();
-
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler(applyAppsData)
-          .withFailureHandler(renderGridOnly)
-          .getPortalApps(Boolean(forceRefresh));
-        return;
-      }
-
-      if (PORTAL_FEED_URL) {
-        const sep = PORTAL_FEED_URL.indexOf('?') === -1 ? '?' : '&';
-        const endpoint = forceRefresh ? (PORTAL_FEED_URL + sep + 'refresh=1&_t=' + Date.now()) : PORTAL_FEED_URL;
-        fetch(endpoint, { method: 'GET' })
-          .then(function(res) { return res.json(); })
-          .then(applyAppsData)
-          .catch(renderGridOnly);
-      }
+      grid.innerHTML = list.map(function(app) {
+        const hasUrl = Boolean(app.url && app.url.trim());
+        const hasSheet = Boolean(app.sheetUrl && app.sheetUrl.trim());
+        return (
+          '<div class="card">' +
+            '<div>' +
+              '<span class="card-badge">' + safeText(app.category) + '</span>' +
+              '<div class="card-title">' + safeText(app.name) + '</div>' +
+              '<p class="card-desc">' + safeText(app.desc) + '</p>' +
+            '</div>' +
+            '<div class="card-actions">' +
+              (hasUrl
+                ? '<button type="button" class="btn-open" onclick="openMenuApp(\'' + safeText(app.code) + '\')">เปิดใช้งาน</button>'
+                : '<button type="button" class="btn-open" disabled>เปิดใช้งาน</button>') +
+            '</div>' +
+            '<div class="sheet-footer">' +
+              (hasSheet
+                ? '<a class="btn-sheet" href="' + safeText(app.sheetUrl) + '" target="_blank" rel="noopener noreferrer">ดูผลบันทึก</a>'
+                : '<span class="btn-sheet disabled">ดูผลบันทึก</span>') +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
     }
 
     function filterCategory(cat, btn) {
@@ -534,36 +333,25 @@
       renderGridOnly();
     }
 
-    function renderSubSwitch() {
-      const box = document.getElementById('sub-app-switch');
-      if (!box) return;
-      box.style.display = 'none';
-      box.innerHTML = '';
-      return;
-    }
-
     function openMenuApp(code) {
-      const app = allApps.find(function(a) { return a.code === code; });
+      const app = INITIAL_APPS.find(function(a) { return a.code === code; });
       if (!app || !app.url) return;
 
-      if (app.category) {
-        currentCat = app.category;
-        setActiveNav(app.category);
-      }
+      currentCat = app.category;
+      setActiveNav(app.category);
 
       document.getElementById('portal-view').style.display = 'none';
       const workspace = document.getElementById('menu-workspace');
       workspace.style.display = 'flex';
       workspace.style.flexDirection = 'column';
 
-      document.getElementById('workspace-title').textContent = app.name || '';
+      document.getElementById('workspace-title').textContent = app.name;
       document.getElementById('app-frame').src = app.url;
       document.getElementById('workspace-ext-link').href = app.url;
-      renderSubSwitch();
 
       const sheetLink = document.getElementById('workspace-sheet-link');
-      if (app.sheetUrl && String(app.sheetUrl).trim().length > 0) {
-        sheetLink.href = String(app.sheetUrl).trim();
+      if (app.sheetUrl) {
+        sheetLink.href = app.sheetUrl;
         sheetLink.style.display = 'inline-flex';
       } else {
         sheetLink.style.display = 'none';
@@ -573,17 +361,12 @@
     function backToPortal(resetFrame) {
       document.getElementById('menu-workspace').style.display = 'none';
       document.getElementById('portal-view').style.display = 'flex';
-      renderSubSwitch();
       if (resetFrame !== false) {
         document.getElementById('app-frame').src = 'about:blank';
       }
     }
 
     renderGridOnly();
-    window.addEventListener('DOMContentLoaded', function() {
-      renderGridOnly();
-      loadApps(false);
-    });
   </script>
 </body>
 </html>
