@@ -353,7 +353,7 @@
         code: 'APP-04',
         category: 'ซ่อมบำรุง PM',
         name: 'ระบบติดตามรอบบำรุงรักษา (WAC PM Plan)',
-        url: 'https://script.google.com/macros/s/AKfycbzc8a9oFzNEWUOyp5DqLtPnh3YyNUCBRFqE1HibUXcw-buDV5Xbb4HlmWK52J5Jsxk/exec',
+        url: '',
         sheetUrl: 'https://docs.google.com/spreadsheets/d/1MaKh__CGzjC2vELIH8-ua90SJ3sjDbXl5AfETz_rtR/edit',
         status: 'เปิดใช้งาน'
       },
@@ -363,4 +363,164 @@
         name: 'WAC บันทึกตรวจสอบระบบไฮดรอลิกรถโรลออฟ (Roll-off Hydraulic Inspection)',
         url: 'https://script.google.com/macros/s/AKfycbz-1fwFK8F9vE8ABKkbkfxsoMDI2vB72gn_JWwvE2uzT2OxbGYWlSzjjwru0cF3Asqr/exec',
         sheetUrl: 'https://docs.google.com/spreadsheets/d/1Cwdh8bsia5hICatB_kVvOA1ICSGaQLbK8YCHPyS/edit',
-        status: 'เปิดใช้งาน
+        status: 'เปิดใช้งาน'
+      }
+    ];
+
+    let allApps = INITIAL_APPS.slice();
+    let currentCat = 'ALL';
+
+    function safeText(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setActiveNav(cat) {
+      document.querySelectorAll('.nav-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-cat') === cat);
+      });
+    }
+
+    function renderGridOnly() {
+      try {
+        const grid = document.getElementById('app-grid');
+        if (!grid) return;
+
+        const list = currentCat === 'ALL'
+          ? allApps
+          : allApps.filter(function(a) { return a.category === currentCat; });
+
+        if (!list.length) {
+          grid.innerHTML = 'ไม่พบระบบในหมวดนี้';
+          return;
+        }
+
+        grid.innerHTML = list.map(function(app) {
+          const nameHtml = safeText(app.name);
+          const codeAttr = safeText(app.code || '');
+          const urlVal = String(app.url || '').trim();
+          const sheetVal = String(app.sheetUrl || '').trim();
+
+          const openBtn = urlVal
+            ? '<button type="button" class="btn-open" onclick="openMenuApp(\'' + codeAttr + '\')">เปิดใช้งาน</button>'
+            : '<button type="button" class="btn-open" disabled>เปิดใช้งาน</button>';
+
+          const sheetBtn = sheetVal
+            ? '<a class="btn-sheet" href="' + safeText(sheetVal) + '" target="_blank" rel="noopener noreferrer">ดูผลบันทึก</a>'
+            : '<span class="btn-sheet disabled">ดูผลบันทึก</span>';
+
+          return (
+            '<div class="card">' +
+              '<div><div class="card-title">' + nameHtml + '</div></div>' +
+              '<div class="card-actions">' + openBtn + '</div>' +
+              '<div class="sheet-footer">' + sheetBtn + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      } catch (e) {
+        const grid = document.getElementById('app-grid');
+        if (grid) grid.innerHTML = 'แสดงรายการไม่สำเร็จ: ' + safeText(e.message);
+      }
+    }
+
+    function applyAppsData(apps) {
+      if (!Array.isArray(apps) || apps.length === 0) return;
+      allApps = apps.map(function(item, i) {
+        const fallback = INITIAL_APPS[i] || {};
+        return {
+          code: item.code || fallback.code || ('APP-0' + (i + 1)),
+          category: item.category || fallback.category || '',
+          name: item.name || fallback.name || '',
+          url: item.url || fallback.url || '',
+          sheetUrl: item.sheetUrl || fallback.sheetUrl || '',
+          status: item.status || fallback.status || 'เปิดใช้งาน'
+        };
+      });
+      renderGridOnly();
+    }
+
+    function loadApps(forceRefresh) {
+      renderGridOnly();
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(applyAppsData)
+          .withFailureHandler(renderGridOnly)
+          .getPortalApps(Boolean(forceRefresh));
+        return;
+      }
+
+      if (PORTAL_FEED_URL) {
+        const sep = PORTAL_FEED_URL.indexOf('?') === -1 ? '?' : '&';
+        const endpoint = forceRefresh ? (PORTAL_FEED_URL + sep + 'refresh=1&_t=' + Date.now()) : PORTAL_FEED_URL;
+        fetch(endpoint, { method: 'GET' })
+          .then(function(res) { return res.json(); })
+          .then(applyAppsData)
+          .catch(renderGridOnly);
+      }
+    }
+
+    function filterCategory(cat, btn) {
+      currentCat = cat;
+      setActiveNav(cat);
+      backToPortal(true);
+      renderGridOnly();
+    }
+
+    function renderSubSwitch() {
+      const box = document.getElementById('sub-app-switch');
+      if (!box) return;
+      box.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+
+    function openMenuApp(code) {
+      const app = allApps.find(function(a) { return a.code === code; });
+      if (!app || !app.url) return;
+
+      if (app.category) {
+        currentCat = app.category;
+        setActiveNav(app.category);
+      }
+
+      document.getElementById('portal-view').style.display = 'none';
+      const workspace = document.getElementById('menu-workspace');
+      workspace.style.display = 'flex';
+      workspace.style.flexDirection = 'column';
+
+      document.getElementById('workspace-title').textContent = app.name || '';
+      document.getElementById('app-frame').src = app.url;
+      document.getElementById('workspace-ext-link').href = app.url;
+      renderSubSwitch();
+
+      const sheetLink = document.getElementById('workspace-sheet-link');
+      if (app.sheetUrl) {
+        sheetLink.href = app.sheetUrl;
+        sheetLink.style.display = 'inline-flex';
+      } else {
+        sheetLink.style.display = 'none';
+      }
+    }
+
+    function backToPortal(resetFrame) {
+      document.getElementById('menu-workspace').style.display = 'none';
+      document.getElementById('portal-view').style.display = 'flex';
+      renderSubSwitch();
+      if (resetFrame !== false) {
+        document.getElementById('app-frame').src = 'about:blank';
+      }
+    }
+
+    renderGridOnly();
+    window.addEventListener('DOMContentLoaded', function() {
+      renderGridOnly();
+      loadApps(false);
+    });
+  </script>
+</body>
+</html>
