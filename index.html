@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TSM WAC Portal</title>
+  <title>TSM WAC Portal - บริษัท เวสต์ แอ็บโซลูท จำกัด</title>
   <style>
     :root {
       --navy: #0f172a;
@@ -40,7 +40,9 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand { font-size: 18px; font-weight: 700; white-space: nowrap; }
+    .brand { display: flex; flex-direction: column; white-space: nowrap; flex-shrink: 0; }
+    .brand-title { font-size: 18px; font-weight: 700; line-height: 1.2; }
+    .brand-sub { font-size: 12px; font-weight: 400; color: #cbd5e1; margin-top: 2px; }
     .top-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; }
     .nav-btn {
       background: transparent;
@@ -181,7 +183,8 @@
 
     @media (max-width: 720px) {
       .top-header { padding: 10px 12px; gap: 8px; }
-      .brand { font-size: 16px; }
+      .brand-title { font-size: 16px; }
+      .brand-sub { font-size: 11px; }
       .btn-refresh { padding: 6px 11px; font-size: 12px; }
       .top-nav {
         order: 3;
@@ -201,7 +204,10 @@
 </head>
 <body>
   <header class="top-header">
-    <div class="brand">TSM WAC Portal</div>
+    <div class="brand">
+      <div class="brand-title">TSM WAC Portal</div>
+      <div class="brand-sub">บริษัท เวสต์ แอ็บโซลูท จำกัด</div>
+    </div>
     <nav class="top-nav" aria-label="หมวดหมู่ระบบงาน">
       <button type="button" class="nav-btn active" data-cat="ALL" onclick="filterCategory('ALL', this)">ระบบงานทั้งหมด</button>
       <button type="button" class="nav-btn" data-cat="ตรวจ Box" onclick="filterCategory('ตรวจ Box', this)">ตรวจ Box</button>
