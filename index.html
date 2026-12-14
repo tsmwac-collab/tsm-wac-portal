@@ -161,15 +161,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
       text-decoration: none;
       background: var(--emerald);
       color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 9px;
-      font-size: 13.5px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
+    .sheet-footer .btn-sheet { width: 100%; padding: 10px 14px; font-size: 13.5px; border-radius: 9px; }
     .btn-sheet:hover { background: var(--emerald-hover); }
     .btn-sheet.disabled { opacity: 0.45; pointer-events: none; }
 
@@ -185,13 +187,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 10px 14px;
       background: #eef2f6;
       border-bottom: 1px solid #cbd5e1;
       flex-wrap: wrap;
     }
-    .workspace-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .workspace-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
     .btn-back {
       background: var(--navy);
       color: #fff;
@@ -201,19 +209,35 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .workspace-title { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .workspace-right { display: flex; align-items: center; gap: 8px; }
+    .workspace-title {
+      font-size: 14px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .workspace-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .btn-ext {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       text-decoration: none;
       background: var(--blue);
       color: #ffffff;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-ext:hover { background: var(--blue-hover); }
     .app-frame { width: 100%; height: calc(100vh - 165px); min-height: 600px; border: none; display: block; background: #fff; }
@@ -234,6 +258,7 @@
       .main { padding: 12px; }
       .grid { grid-template-columns: 1fr; }
       .card { min-height: auto; }
+      .workspace-title { white-space: normal; }
     }
   </style>
 </head>
