@@ -5,13 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>บริษัท เวสต์ แอ็บโซลูท จำกัด - TSM WAC Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Segoe UI', 'Tahoma', 'sans-serif']
+          },
           colors: {
-            navy: '#0f172a',
-            navy2: '#1e293b'
+            brand: {
+              dark: '#0B1120',
+              navy: '#132038',
+              accent: '#059669'
+            }
           }
         }
       }
@@ -20,99 +29,93 @@
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .bg-grid {
+      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+    }
   </style>
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-900 flex flex-col antialiased">
+<body class="min-h-screen bg-slate-50 bg-grid text-slate-900 font-sans flex flex-col antialiased">
 
-  <!-- ส่วนหัวหลัก -->
-  <header class="bg-gradient-to-br from-navy via-navy2 to-slate-900 text-white shadow-lg sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-3 space-y-3">
-      <div class="flex flex-wrap items-start sm:items-center justify-between gap-3">
-        <div>
-          <p class="text-[11px] uppercase tracking-widest text-emerald-300 font-semibold">Transport Safety &amp; Quality Portal</p>
-          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
+  <!-- ส่วนหัวหลัก (Minimal High-Contrast Header) -->
+  <header class="bg-brand-dark text-white sticky top-0 z-30 shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-4">
+      <div class="flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
             บริษัท เวสต์ แอ็บโซลูท จำกัด
           </h1>
-          <p class="text-xs sm:text-sm font-semibold text-slate-300 mt-0.5">
-            TSM WAC Portal
-          </p>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+            <p class="text-sm sm:text-base font-medium text-slate-300">
+              TSM WAC Portal
+            </p>
+          </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onclick="copyPortalUrl(this)"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            คัดลอกลิงก์เว็บ
-          </button>
-          <button
-            type="button"
-            onclick="refreshPortal()"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            รีเฟรชข้อมูล
-          </button>
-        </div>
+        <button
+          type="button"
+          onclick="refreshPortal()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white shadow-sm shadow-emerald-900/30 transition whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>รีเฟรชข้อมูล</span>
+        </button>
       </div>
 
-      <!-- แถบหมวดหมู่ + ช่องค้นหา -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2.5 border-t border-white/15">
-        <nav aria-label="หมวดหมู่ระบบงาน" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-cat="ALL" onclick="filterCategory('ALL')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white text-navy">
-            ระบบงานทั้งหมด
-          </button>
-          <button type="button" data-cat="ตรวจ Box" onclick="filterCategory('ตรวจ Box')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
-            ตรวจ Box
-          </button>
-          <button type="button" data-cat="ตรวจรถโรลออฟ" onclick="filterCategory('ตรวจรถโรลออฟ')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
-            ตรวจรถโรลออฟ
-          </button>
-          <button type="button" data-cat="ซ่อมบำรุง PM" onclick="filterCategory('ซ่อมบำรุง PM')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
-            ซ่อมบำรุง PM
-          </button>
-          <button type="button" data-cat="ระบบไฮดรอลิค" onclick="filterCategory('ระบบไฮดรอลิค')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
-            ระบบไฮดรอลิค
-          </button>
-        </nav>
-
-        <div class="relative w-full md:w-72 shrink-0">
-          <input
-            id="search-input"
-            type="search"
-            oninput="renderGrid()"
-            placeholder="ค้นหาระบบ / รหัส / หมวดหมู่..."
-            class="w-full rounded-xl bg-white/10 focus:bg-white text-white focus:text-slate-900 placeholder:text-slate-300 focus:placeholder:text-slate-400 border border-white/15 px-3.5 py-1.5 text-sm outline-none transition"
-          >
-        </div>
-      </div>
+      <!-- แถบเลือกหมวดหมู่ -->
+      <nav aria-label="หมวดหมู่ระบบงาน" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-4 pt-3.5 border-t border-white/10">
+        <button type="button" data-cat="ALL" onclick="filterCategory('ALL')" class="nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer">
+          ระบบงานทั้งหมด
+        </button>
+        <button type="button" data-cat="ตรวจ Box" onclick="filterCategory('ตรวจ Box')" class="nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer">
+          ตรวจ Box
+        </button>
+        <button type="button" data-cat="ตรวจรถโรลออฟ" onclick="filterCategory('ตรวจรถโรลออฟ')" class="nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer">
+          ตรวจรถโรลออฟ
+        </button>
+        <button type="button" data-cat="ซ่อมบำรุง PM" onclick="filterCategory('ซ่อมบำรุง PM')" class="nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer">
+          ซ่อมบำรุง PM
+        </button>
+        <button type="button" data-cat="ระบบไฮดรอลิค" onclick="filterCategory('ระบบไฮดรอลิค')" class="nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer">
+          ระบบไฮดรอลิค
+        </button>
+      </nav>
     </div>
   </header>
 
-  <!-- พื้นที่หลัก -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col">
-    <!-- มุมมองการ์ด -->
+  <!-- พื้นที่เนื้อหาหลัก -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col">
+
+    <!-- มุมมองการ์ดระบบงาน -->
     <div id="portal-view" class="space-y-4">
-      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500">
-        <span id="result-count">กำลังโหลดรายการ...</span>
-        <span class="hidden sm:inline">คลิก "เปิดใช้งาน" เพื่อทำงานในหน้าต่างพอร์ทัล</span>
+      <div class="flex items-center justify-between">
+        <span id="result-count" class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 shadow-sm">
+          แสดง 5 จาก 5 ระบบงาน
+        </span>
       </div>
-      <div id="app-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+      <div id="app-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
 
-    <!-- มุมมอง Workspace ฝังแอป -->
-    <section id="menu-workspace" class="hidden flex-1 flex-col bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-slate-100 border-b border-slate-200">
+    <!-- มุมมองหน้าต่างทำงาน (Embedded Workspace) -->
+    <section id="menu-workspace" class="hidden flex-1 flex-col bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-slate-50 border-b border-slate-200">
         <div class="flex items-center gap-3 min-w-0 flex-1">
           <button
             type="button"
             onclick="backToPortal(true)"
-            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy hover:bg-navy2 text-white whitespace-nowrap shrink-0 cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-dark hover:bg-brand-navy text-white whitespace-nowrap shrink-0 transition cursor-pointer"
           >
-            ← Back
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>กลับหน้าหลัก</span>
           </button>
           <div class="min-w-0">
-            <span id="workspace-code" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider"></span>
+            <span id="workspace-code" class="text-[11px] font-bold text-slate-400 uppercase tracking-wider"></span>
             <h2 id="workspace-title" class="text-sm sm:text-base font-bold text-slate-900 truncate"></h2>
           </div>
         </div>
@@ -123,7 +126,7 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white whitespace-nowrap shrink-0 transition"
+            class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white whitespace-nowrap shrink-0 transition"
           >
             ดูผลบันทึก
           </a>
@@ -132,7 +135,7 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white whitespace-nowrap shrink-0 transition"
+            class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white whitespace-nowrap shrink-0 transition"
           >
             เปิดในแท็บใหม่
           </a>
@@ -146,11 +149,10 @@
         class="w-full flex-1 min-h-[640px] h-[calc(100vh-220px)] border-0 bg-white block"
       ></iframe>
     </section>
+
   </main>
 
   <script>
-    const PORTAL_URL = 'https://tsmwac-collab.github.io/tsm-wac-portal/';
-
     const INITIAL_APPS = [
       {
         code: 'APP-01',
@@ -158,7 +160,10 @@
         name: 'WAC บันทึกการทดสอบการตรวจสอบ Box รั่ว (Box Leak Test)',
         desc: 'บันทึกผลการทดสอบการรั่วซึมของตู้ Box และติดตามผลการซ่อมแก้ไข',
         url: 'https://script.google.com/macros/s/AKfycbzAvKNj97OO_uCdf5ctgw1pD3tABqIoUumV6h9QEkZEtV4Kz9WJq3ZTYTqwsheuJXfg/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/1acO1nelFqulj6d6XVPWyxKbOA2tYHcG_W-xv_6SqoHU/edit?gid=681641262#gid=681641262'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/1acO1nelFqulj6d6XVPWyxKbOA2tYHcG_W-xv_6SqoHU/edit?gid=681641262#gid=681641262',
+        accent: 'from-sky-500 to-blue-600',
+        badge: 'bg-sky-50 text-sky-700 border-sky-200',
+        iconBg: 'bg-sky-50 text-sky-600'
       },
       {
         code: 'APP-02',
@@ -166,7 +171,10 @@
         name: 'WAC บันทึกการตรวจสอบ Box ก่อนจ่ายใช้งาน (Pre-use Box Inspection)',
         desc: 'ตรวจสอบสภาพความพร้อมของตู้ Box ก่อนปล่อยออกปฏิบัติงาน',
         url: 'https://script.google.com/macros/s/AKfycbwTbZc-WSlGhgIwUP1T5SqrXiyJGn6i40PePcdT2O11HxRbAaD_xgr1bwpVRpALBvMXfg/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/17TU2nNPzvTcGOsCRS6MAxU_D2hdwiXd4KyNIgjNKQZ8/edit?gid=1252187421#gid=1252187421'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/17TU2nNPzvTcGOsCRS6MAxU_D2hdwiXd4KyNIgjNKQZ8/edit?gid=1252187421#gid=1252187421',
+        accent: 'from-cyan-500 to-teal-600',
+        badge: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+        iconBg: 'bg-cyan-50 text-cyan-600'
       },
       {
         code: 'APP-03',
@@ -174,7 +182,10 @@
         name: 'WAC บันทึกตรวจสอบรถโรลออฟ (Roll-off Truck Inspection)',
         desc: 'ตรวจเช็กสภาพรถโรลออฟ ยางอะไหล่ และอุปกรณ์ฉุกเฉินประจำรถ',
         url: 'https://script.google.com/macros/s/AKfycbzc8a9oFzNEWUOyp5DqLtPnh3YyNUCBRFqE1HibUXcw-buDV5Xbb4HlmWK52J5Jsxk/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/16Yz8tkUZ5jvd9H3IeCwyBYGgnEuzvQ-sSKcssgia0Qs/edit?gid=1219150100#gid=1219150100'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/16Yz8tkUZ5jvd9H3IeCwyBYGgnEuzvQ-sSKcssgia0Qs/edit?gid=1219150100#gid=1219150100',
+        accent: 'from-indigo-500 to-violet-600',
+        badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        iconBg: 'bg-indigo-50 text-indigo-600'
       },
       {
         code: 'APP-04',
@@ -182,7 +193,10 @@
         name: 'ระบบติดตามรอบบำรุงรักษา (WAC PM Plan)',
         desc: 'บันทึกเลขไมล์รายวันและแจ้งเตือนรอบบำรุงรักษา PM ของรถแต่ละประเภท',
         url: 'https://script.google.com/macros/s/AKfycbzsBsEWgFgBi70uNjQ1_fA1gN0ORFqabvGkCKwG-Bjl2eJZT6dtFgu3-r-PSd4V5L-BhA/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/1MaKh__CGzjC2vELIH8-ua90SJ3sjDbXI5AfETz_rtRY/edit?gid=921331720#gid=921331720'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/1MaKh__CGzjC2vELIH8-ua90SJ3sjDbXI5AfETz_rtRY/edit?gid=921331720#gid=921331720',
+        accent: 'from-amber-500 to-orange-500',
+        badge: 'bg-amber-50 text-amber-700 border-amber-200',
+        iconBg: 'bg-amber-50 text-amber-600'
       },
       {
         code: 'APP-05',
@@ -190,7 +204,10 @@
         name: 'WAC บันทึกตรวจสอบระบบไฮดรอลิกรถโรลออฟ (Roll-off Hydraulic Inspection)',
         desc: 'ตรวจเช็กระบบไฮดรอลิก สายไฮดรอลิก กระบอกยก และบันทึกการดำเนินการแก้ไข',
         url: 'https://script.google.com/macros/s/AKfycbz-1fwFK8F9vE8ABKkbkfxsoMDI2vB72gn_JWwvE2uzT2OxbGYWlSzjjwru0cF3Asqr/exec',
-        sheetUrl: 'https://docs.google.com/spreadsheets/d/1Cwdh8bsia5hICatB_kVvOA1lCSGaQLbK8YCHPySoqdM/edit?gid=1846636381#gid=1846636381'
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/1Cwdh8bsia5hICatB_kVvOA1lCSGaQLbK8YCHPySoqdM/edit?gid=1846636381#gid=1846636381',
+        accent: 'from-emerald-500 to-green-600',
+        badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        iconBg: 'bg-emerald-50 text-emerald-600'
       }
     ];
 
@@ -205,69 +222,77 @@
         .replace(/'/g, '&#39;');
     }
 
+    function getCategoryIcon(cat) {
+      if (cat === 'ตรวจ Box') {
+        return '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>';
+      }
+      if (cat === 'ตรวจรถโรลออฟ') {
+        return '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1"/></svg>';
+      }
+      if (cat === 'ซ่อมบำรุง PM') {
+        return '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>';
+      }
+      return '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>';
+    }
+
     function setActiveNav(cat) {
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         const active = btn.dataset.cat === cat;
         btn.className = active
-          ? 'nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition cursor-pointer bg-white text-navy shadow-sm'
-          : 'nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20';
+          ? 'nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition cursor-pointer bg-white text-brand-dark shadow-sm'
+          : 'nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20';
       });
     }
 
     function renderGrid() {
       const grid = document.getElementById('app-grid');
       const countEl = document.getElementById('result-count');
-      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
 
-      const filtered = INITIAL_APPS.filter((app) => {
-        const matchCat = currentCat === 'ALL' || app.category === currentCat;
-        const matchQuery = !query || [app.code, app.category, app.name, app.desc]
-          .some((field) => String(field || '').toLowerCase().includes(query));
-        return matchCat && matchQuery;
-      });
-
+      const filtered = INITIAL_APPS.filter((app) => currentCat === 'ALL' || app.category === currentCat);
       countEl.textContent = `แสดง ${filtered.length} จาก ${INITIAL_APPS.length} ระบบงาน`;
-
-      if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center text-slate-500">
-            ไม่พบระบบงานที่ตรงกับเงื่อนไขการค้นหา
-          </div>
-        `;
-        return;
-      }
 
       grid.innerHTML = filtered.map((app) => {
         const hasUrl = Boolean(app.url && app.url.trim());
         const hasSheet = Boolean(app.sheetUrl && app.sheetUrl.trim());
         return `
-          <article class="group bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
-                  ${escapeHtml(app.category)}
-                </span>
-                <span class="text-xs font-mono font-semibold text-slate-400">${escapeHtml(app.code)}</span>
+          <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r ${app.accent}"></div>
+              <div class="p-5 sm:p-6 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="w-11 h-11 rounded-xl ${app.iconBg} flex items-center justify-center shrink-0">
+                    ${getCategoryIcon(app.category)}
+                  </div>
+                  <div class="flex flex-col items-end gap-1">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${app.badge}">
+                      ${escapeHtml(app.category)}
+                    </span>
+                    <span class="text-[11px] font-mono font-semibold text-slate-400">${escapeHtml(app.code)}</span>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <h2 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug">
+                    ${escapeHtml(app.name)}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                    ${escapeHtml(app.desc)}
+                  </p>
+                </div>
               </div>
-              <h2 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug">
-                ${escapeHtml(app.name)}
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                ${escapeHtml(app.desc)}
-              </p>
             </div>
 
-            <div class="space-y-2 pt-3 border-t border-slate-100">
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 ${hasUrl ? `onclick="openApp('${escapeHtml(app.code)}')"` : 'disabled'}
-                class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-navy hover:bg-navy2 disabled:opacity-40 text-white transition cursor-pointer"
+                class="w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-brand-dark hover:bg-brand-navy disabled:opacity-40 text-white shadow-sm transition cursor-pointer whitespace-nowrap"
               >
                 เปิดใช้งาน
               </button>
               ${hasSheet
-                ? `<a href="${escapeHtml(app.sheetUrl)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">ดูผลบันทึก</a>`
-                : `<span class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-sm font-semibold bg-emerald-600/40 text-white cursor-not-allowed">ดูผลบันทึก</span>`
+                ? `<a href="${escapeHtml(app.sheetUrl)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 transition whitespace-nowrap">ดูผลบันทึก</a>`
+                : `<span class="w-full inline-flex items-center justify-center py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-400 cursor-not-allowed whitespace-nowrap">ดูผลบันทึก</span>`
               }
             </div>
           </article>
@@ -326,17 +351,6 @@
       } else {
         renderGrid();
       }
-    }
-
-    async function copyPortalUrl(btn) {
-      const original = btn.textContent;
-      try {
-        await navigator.clipboard.writeText(PORTAL_URL);
-        btn.textContent = 'คัดลอกแล้ว';
-      } catch (_) {
-        prompt('คัดลอกลิงก์หน้าเว็บ:', PORTAL_URL);
-      }
-      setTimeout(() => { btn.textContent = original; }, 1600);
     }
 
     setActiveNav(currentCat);
