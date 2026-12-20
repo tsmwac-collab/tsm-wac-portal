@@ -4,303 +4,153 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>บริษัท เวสต์ แอ็บโซลูท จำกัด - TSM WAC Portal</title>
-  <style>
-    :root {
-      --navy: #0f172a;
-      --navy-2: #1e293b;
-      --blue: #1d4ed8;
-      --blue-hover: #1e40af;
-      --emerald: #059669;
-      --emerald-hover: #047857;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-    body { display: flex; flex-direction: column; }
-
-    /* ส่วนหัวใหญ่เด่นอยู่บนสุด */
-    .top-header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
-      color: #fff;
-      padding: 16px 24px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
-    }
-    .header-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .brand-company {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      line-height: 1.2;
-      color: #ffffff;
-    }
-    .brand-portal {
-      font-size: 15px;
-      font-weight: 600;
-      color: #cbd5e1;
-      line-height: 1.3;
-    }
-
-    .top-nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 7px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: background .15s ease, color .15s ease;
-    }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
-    .nav-btn.active {
-      background: #ffffff;
-      color: var(--navy);
-      border-color: #ffffff;
-      font-weight: 700;
-    }
-    .btn-refresh {
-      background: var(--emerald);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13.5px;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
-    }
-    .btn-refresh:hover { background: var(--emerald-hover); }
-
-    .main { flex: 1; display: flex; flex-direction: column; padding: 20px 24px 28px; width: 100%; }
-    #portal-view { width: 100%; display: flex; flex-direction: column; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 400px));
-      gap: 18px;
-      align-content: start;
-      justify-content: start;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
-    .card-badge {
-      display: inline-block;
-      background: #e2e8f0;
-      color: #334155;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .card-title { font-size: 16.5px; font-weight: 700; margin: 0 0 6px; line-height: 1.45; color: var(--text); }
-    .card-desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0; }
-    .card-actions { display: flex; gap: 8px; margin-top: auto; }
-    .btn-open {
-      flex: 1;
-      background: var(--navy);
-      color: #fff;
-      border: none;
-      padding: 11px 14px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-open:hover { background: var(--navy-2); }
-    .btn-open:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .sheet-footer { padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; }
-    .btn-sheet {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      background: var(--emerald);
-      color: #ffffff;
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .sheet-footer .btn-sheet { width: 100%; padding: 10px 14px; font-size: 13.5px; border-radius: 9px; }
-    .btn-sheet:hover { background: var(--emerald-hover); }
-    .btn-sheet.disabled { opacity: 0.45; pointer-events: none; }
-
-    .menu-workspace {
-      display: none;
-      flex: 1;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .workspace-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      background: #eef2f6;
-      border-bottom: 1px solid #cbd5e1;
-      flex-wrap: wrap;
-    }
-    .workspace-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1 1 260px;
-    }
-    .btn-back {
-      background: var(--navy);
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .workspace-title {
-      font-size: 14px;
-      font-weight: 700;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .workspace-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .btn-ext {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      background: var(--blue);
-      color: #ffffff;
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .btn-ext:hover { background: var(--blue-hover); }
-    .app-frame { width: 100%; height: calc(100vh - 165px); min-height: 600px; border: none; display: block; background: #fff; }
-
-    @media (max-width: 720px) {
-      .top-header { padding: 12px 14px 10px; gap: 10px; }
-      .brand-company { font-size: 20px; }
-      .brand-portal { font-size: 13px; }
-      .btn-refresh { padding: 7px 12px; font-size: 12px; }
-      .top-nav {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 2px;
-        scrollbar-width: none;
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0f172a',
+            navy2: '#1e293b'
+          }
+        }
       }
-      .top-nav::-webkit-scrollbar { display: none; }
-      .nav-btn { padding: 6px 11px; font-size: 12.5px; flex-shrink: 0; }
-      .main { padding: 12px; }
-      .grid { grid-template-columns: 1fr; }
-      .card { min-height: auto; }
-      .workspace-title { white-space: normal; }
-    }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-  <header class="top-header">
-    <div class="header-top-row">
-      <div class="brand">
-        <div class="brand-company">บริษัท เวสต์ แอ็บโซลูท จำกัด</div>
-        <div class="brand-portal">TSM WAC Portal</div>
+<body class="min-h-screen bg-slate-100 text-slate-900 flex flex-col antialiased">
+
+  <!-- ส่วนหัวหลัก -->
+  <header class="bg-gradient-to-br from-navy via-navy2 to-slate-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-3 space-y-3">
+      <div class="flex flex-wrap items-start sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-emerald-300 font-semibold">Transport Safety &amp; Quality Portal</p>
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
+            บริษัท เวสต์ แอ็บโซลูท จำกัด
+          </h1>
+          <p class="text-xs sm:text-sm font-semibold text-slate-300 mt-0.5">
+            TSM WAC Portal
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="copyPortalUrl(this)"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            คัดลอกลิงก์เว็บ
+          </button>
+          <button
+            type="button"
+            onclick="refreshPortal()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            รีเฟรชข้อมูล
+          </button>
+        </div>
       </div>
-      <button type="button" class="btn-refresh" onclick="renderGridOnly()">รีเฟรชข้อมูล</button>
+
+      <!-- แถบหมวดหมู่ + ช่องค้นหา -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2.5 border-t border-white/15">
+        <nav aria-label="หมวดหมู่ระบบงาน" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-cat="ALL" onclick="filterCategory('ALL')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white text-navy">
+            ระบบงานทั้งหมด
+          </button>
+          <button type="button" data-cat="ตรวจ Box" onclick="filterCategory('ตรวจ Box')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
+            ตรวจ Box
+          </button>
+          <button type="button" data-cat="ตรวจรถโรลออฟ" onclick="filterCategory('ตรวจรถโรลออฟ')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
+            ตรวจรถโรลออฟ
+          </button>
+          <button type="button" data-cat="ซ่อมบำรุง PM" onclick="filterCategory('ซ่อมบำรุง PM')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
+            ซ่อมบำรุง PM
+          </button>
+          <button type="button" data-cat="ระบบไฮดรอลิค" onclick="filterCategory('ระบบไฮดรอลิค')" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
+            ระบบไฮดรอลิค
+          </button>
+        </nav>
+
+        <div class="relative w-full md:w-72 shrink-0">
+          <input
+            id="search-input"
+            type="search"
+            oninput="renderGrid()"
+            placeholder="ค้นหาระบบ / รหัส / หมวดหมู่..."
+            class="w-full rounded-xl bg-white/10 focus:bg-white text-white focus:text-slate-900 placeholder:text-slate-300 focus:placeholder:text-slate-400 border border-white/15 px-3.5 py-1.5 text-sm outline-none transition"
+          >
+        </div>
+      </div>
     </div>
-    <nav class="top-nav" aria-label="หมวดหมู่ระบบงาน">
-      <button type="button" class="nav-btn active" data-cat="ALL" onclick="filterCategory('ALL', this)">ระบบงานทั้งหมด</button>
-      <button type="button" class="nav-btn" data-cat="ตรวจ Box" onclick="filterCategory('ตรวจ Box', this)">ตรวจ Box</button>
-      <button type="button" class="nav-btn" data-cat="ตรวจรถโรลออฟ" onclick="filterCategory('ตรวจรถโรลออฟ', this)">ตรวจรถโรลออฟ</button>
-      <button type="button" class="nav-btn" data-cat="ซ่อมบำรุง PM" onclick="filterCategory('ซ่อมบำรุง PM', this)">ซ่อมบำรุง PM</button>
-      <button type="button" class="nav-btn" data-cat="ระบบไฮดรอลิค" onclick="filterCategory('ระบบไฮดรอลิค', this)">ระบบไฮดรอลิค</button>
-    </nav>
   </header>
 
-  <main class="main">
-    <div id="portal-view">
-      <div class="grid" id="app-grid"></div>
+  <!-- พื้นที่หลัก -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col">
+    <!-- มุมมองการ์ด -->
+    <div id="portal-view" class="space-y-4">
+      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500">
+        <span id="result-count">กำลังโหลดรายการ...</span>
+        <span class="hidden sm:inline">คลิก "เปิดใช้งาน" เพื่อทำงานในหน้าต่างพอร์ทัล</span>
+      </div>
+      <div id="app-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
     </div>
 
-    <section class="menu-workspace" id="menu-workspace">
-      <div class="workspace-top">
-        <div class="workspace-left">
-          <button type="button" class="btn-back" onclick="backToPortal()">← Back</button>
-          <span class="workspace-title" id="workspace-title"></span>
+    <!-- มุมมอง Workspace ฝังแอป -->
+    <section id="menu-workspace" class="hidden flex-1 flex-col bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-slate-100 border-b border-slate-200">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <button
+            type="button"
+            onclick="backToPortal(true)"
+            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy hover:bg-navy2 text-white whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            ← Back
+          </button>
+          <div class="min-w-0">
+            <span id="workspace-code" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider"></span>
+            <h2 id="workspace-title" class="text-sm sm:text-base font-bold text-slate-900 truncate"></h2>
+          </div>
         </div>
-        <div class="workspace-right">
-          <a class="btn-sheet" id="workspace-sheet-link" href="#" target="_blank" rel="noopener noreferrer">ดูผลบันทึก</a>
-          <a class="btn-ext" id="workspace-ext-link" href="#" target="_blank" rel="noopener noreferrer">เปิดในแท็บใหม่</a>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="workspace-sheet-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white whitespace-nowrap shrink-0 transition"
+          >
+            ดูผลบันทึก
+          </a>
+          <a
+            id="workspace-ext-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white whitespace-nowrap shrink-0 transition"
+          >
+            เปิดในแท็บใหม่
+          </a>
         </div>
       </div>
-      <iframe class="app-frame" id="app-frame" src="about:blank" allow="camera; microphone"></iframe>
+
+      <iframe
+        id="app-frame"
+        src="about:blank"
+        allow="camera; microphone"
+        class="w-full flex-1 min-h-[640px] h-[calc(100vh-220px)] border-0 bg-white block"
+      ></iframe>
     </section>
   </main>
 
   <script>
+    const PORTAL_URL = 'https://tsmwac-collab.github.io/tsm-wac-portal/';
+
     const INITIAL_APPS = [
       {
         code: 'APP-01',
@@ -346,8 +196,8 @@
 
     let currentCat = 'ALL';
 
-    function safeText(str) {
-      return String(str || '')
+    function escapeHtml(value) {
+      return String(value || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -356,63 +206,95 @@
     }
 
     function setActiveNav(cat) {
-      document.querySelectorAll('.nav-btn').forEach(function(b) {
-        b.classList.toggle('active', b.getAttribute('data-cat') === cat);
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition cursor-pointer bg-white text-navy shadow-sm'
+          : 'nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20';
       });
     }
 
-    function renderGridOnly() {
+    function renderGrid() {
       const grid = document.getElementById('app-grid');
-      if (!grid) return;
+      const countEl = document.getElementById('result-count');
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
 
-      const list = currentCat === 'ALL'
-        ? INITIAL_APPS
-        : INITIAL_APPS.filter(function(a) { return a.category === currentCat; });
+      const filtered = INITIAL_APPS.filter((app) => {
+        const matchCat = currentCat === 'ALL' || app.category === currentCat;
+        const matchQuery = !query || [app.code, app.category, app.name, app.desc]
+          .some((field) => String(field || '').toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
 
-      grid.innerHTML = list.map(function(app) {
+      countEl.textContent = `แสดง ${filtered.length} จาก ${INITIAL_APPS.length} ระบบงาน`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center text-slate-500">
+            ไม่พบระบบงานที่ตรงกับเงื่อนไขการค้นหา
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((app) => {
         const hasUrl = Boolean(app.url && app.url.trim());
         const hasSheet = Boolean(app.sheetUrl && app.sheetUrl.trim());
-        return (
-          '<div class="card">' +
-            '<div>' +
-              '<span class="card-badge">' + safeText(app.category) + '</span>' +
-              '<div class="card-title">' + safeText(app.name) + '</div>' +
-              '<p class="card-desc">' + safeText(app.desc) + '</p>' +
-            '</div>' +
-            '<div class="card-actions">' +
-              (hasUrl
-                ? '<button type="button" class="btn-open" onclick="openMenuApp(\'' + safeText(app.code) + '\')">เปิดใช้งาน</button>'
-                : '<button type="button" class="btn-open" disabled>เปิดใช้งาน</button>') +
-            '</div>' +
-            '<div class="sheet-footer">' +
-              (hasSheet
-                ? '<a class="btn-sheet" href="' + safeText(app.sheetUrl) + '" target="_blank" rel="noopener noreferrer">ดูผลบันทึก</a>'
-                : '<span class="btn-sheet disabled">ดูผลบันทึก</span>') +
-            '</div>' +
-          '</div>'
-        );
+        return `
+          <article class="group bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                  ${escapeHtml(app.category)}
+                </span>
+                <span class="text-xs font-mono font-semibold text-slate-400">${escapeHtml(app.code)}</span>
+              </div>
+              <h2 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug">
+                ${escapeHtml(app.name)}
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                ${escapeHtml(app.desc)}
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-slate-100">
+              <button
+                type="button"
+                ${hasUrl ? `onclick="openApp('${escapeHtml(app.code)}')"` : 'disabled'}
+                class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-navy hover:bg-navy2 disabled:opacity-40 text-white transition cursor-pointer"
+              >
+                เปิดใช้งาน
+              </button>
+              ${hasSheet
+                ? `<a href="${escapeHtml(app.sheetUrl)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">ดูผลบันทึก</a>`
+                : `<span class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-sm font-semibold bg-emerald-600/40 text-white cursor-not-allowed">ดูผลบันทึก</span>`
+              }
+            </div>
+          </article>
+        `;
       }).join('');
     }
 
-    function filterCategory(cat, btn) {
+    function filterCategory(cat) {
       currentCat = cat;
       setActiveNav(cat);
       backToPortal(true);
-      renderGridOnly();
+      renderGrid();
     }
 
-    function openMenuApp(code) {
-      const app = INITIAL_APPS.find(function(a) { return a.code === code; });
+    function openApp(code) {
+      const app = INITIAL_APPS.find((item) => item.code === code);
       if (!app || !app.url) return;
 
       currentCat = app.category;
       setActiveNav(app.category);
 
-      document.getElementById('portal-view').style.display = 'none';
+      document.getElementById('portal-view').classList.add('hidden');
       const workspace = document.getElementById('menu-workspace');
-      workspace.style.display = 'flex';
-      workspace.style.flexDirection = 'column';
+      workspace.classList.remove('hidden');
+      workspace.classList.add('flex');
 
+      document.getElementById('workspace-code').textContent = app.code;
       document.getElementById('workspace-title').textContent = app.name;
       document.getElementById('app-frame').src = app.url;
       document.getElementById('workspace-ext-link').href = app.url;
@@ -420,21 +302,45 @@
       const sheetLink = document.getElementById('workspace-sheet-link');
       if (app.sheetUrl) {
         sheetLink.href = app.sheetUrl;
-        sheetLink.style.display = 'inline-flex';
+        sheetLink.classList.remove('hidden');
       } else {
-        sheetLink.style.display = 'none';
+        sheetLink.classList.add('hidden');
       }
     }
 
     function backToPortal(resetFrame) {
-      document.getElementById('menu-workspace').style.display = 'none';
-      document.getElementById('portal-view').style.display = 'flex';
+      const workspace = document.getElementById('menu-workspace');
+      workspace.classList.add('hidden');
+      workspace.classList.remove('flex');
+      document.getElementById('portal-view').classList.remove('hidden');
       if (resetFrame !== false) {
         document.getElementById('app-frame').src = 'about:blank';
       }
     }
 
-    renderGridOnly();
+    function refreshPortal() {
+      const frame = document.getElementById('app-frame');
+      const workspaceVisible = !document.getElementById('menu-workspace').classList.contains('hidden');
+      if (workspaceVisible && frame.src && frame.src !== 'about:blank') {
+        frame.src = frame.src;
+      } else {
+        renderGrid();
+      }
+    }
+
+    async function copyPortalUrl(btn) {
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(PORTAL_URL);
+        btn.textContent = 'คัดลอกแล้ว';
+      } catch (_) {
+        prompt('คัดลอกลิงก์หน้าเว็บ:', PORTAL_URL);
+      }
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    }
+
+    setActiveNav(currentCat);
+    renderGrid();
   </script>
 </body>
 </html>
